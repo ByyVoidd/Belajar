@@ -101,4 +101,44 @@ fn main() {
     }
     println!("Done");
 
+    // RECURSION, fungsi yang memanggil dirinya sendiri.
+    fn countdown(number: i32) {
+    if number > 0 {
+        println!("{}", number);
+        countdown(number - 1);
+    } else {
+        println!("Liftoff!");
+    }
+    }
+
+    fn main() {
+    countdown(5);
+    }
+
+    // HALTING CONDITION, dimana fungsi stop memanggil dirinya sendiri.
+    fn down(number: i32) {
+    println!("{}", number);
+    down(number - 1); // Never stops
+    }
+
+    // Pertambahan dalam sebuah fungsi
+        fn sum(number: i32) -> i32 {
+    if number > 0 {
+        number + sum(number - 1)
+    } else {
+        0
+    }}
+
+    let result = sum(10);
+    println!("{}", result);
+
+    // FAKTORIAL
+    fn factorial(number: u64) -> u64 {
+    if number > 1 {
+        number * factorial(number - 1)
+    } else {
+        1
+    }}
+
+     println!("{}", factorial(5));
 }
