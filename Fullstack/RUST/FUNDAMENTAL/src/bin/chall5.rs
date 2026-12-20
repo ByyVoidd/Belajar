@@ -7,4 +7,5 @@ fn main() {
         4. Print Difficulty: Medium using difficulty
     Note: When match gives a value to a variable, end the match block with };. 
     */
+    
 }
