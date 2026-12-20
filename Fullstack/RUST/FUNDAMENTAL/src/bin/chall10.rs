@@ -889,69 +889,81 @@ Buat program perpustakaan sederhana dengan ketentuan:
 SELESAI - 100 SOAL. Selamat berlatih!
 ================================================================================
 */
+    #[derive(Debug)]
+    struct Point {
+        x: f64,
+        y: f64,
+    }
 
-fn main() {
-    // Soal 1 
-Buat sebuah tuple bernama `profil` yang berisi nama (String), umur (u8), dan
-status aktif (bool). Cetak ketiga nilai tersebut dengan dua cara: akses per
-indeks (.0, .1, .2) dan destructuring `let (nama, umur, aktif) = ...`.
-
-/*
---- Soal 2 [EASY][T2][Array] ---
-Kode berikut panic saat dijalankan karena indeks di luar batas array:
-    let data = [1, 2, 3, 4];
-    println!("{}", data[4]);
-Perbaiki agar program tetap mencetak elemen TERAKHIR array tanpa panic.
-Jangan mengubah isi array.
-
---- Soal 3 [EASY][T1][Slices] ---
-Buat array `[5, 10, 15, 20, 25, 30]`. Ambil slice berisi tiga elemen pertama,
-lalu hitung dan cetak jumlah elemen pada slice tersebut. Lakukan juga untuk
-tiga elemen terakhir.
-
---- Soal 4 [EASY][T2][Slices] ---
-Perbaiki error kompilasi pada kode berikut, pertahankan perilaku yang diinginkan:
-    let mut arr = [10, 20, 30, 40];
-    let slice = &arr[0..2];
-    arr[0] = 99;
-    println!("{:?}", slice);
-
---- Soal 5 [EASY][T1][Structs] ---
-Definisikan struct `Point` dengan field `x: f64` dan `y: f64`. Buat satu
-instance, lalu cetakkan koordinatnya dengan format "(%d, %d)" menggunakan
-println!. Turunkan (derive) yang diperlukan agar bisa di-print dengan {:?} juga.
-
---- Soal 6 [EASY][T2][Structs] ---
-Kode berikut gagal dikompilasi:
+    #[derive(Debug)]
     struct Buku {
         judul: String,
         halaman: u32,
     }
-    let b = Buku { judul: String::from("Rust"), pages: 300 };
-Perbaiki agar bisa dikompilasi dan nilai halaman tetap 300.
+    
+fn main() {
+    // Soal 1 
+    let profil = ("Amelia", 16, true);
+    println!("Nama: {}", profil.0);
+    println!("Umur: {}", profil.1);
+    println!("Status aktif: {}", profil.2);
 
---- Soal 7 [EASY][T1][Enums + if let] ---
-Definisikan enum `Arah` dengan varian `Utara`, `Selatan`, `Timur`, `Barat`.
-Buat variabel dengan salah satu varian, lalu gunakan `if let` untuk mencetak
-"Kamu menuju ke <arah>" hanya jika arahnya `Utara`. Cetak "Bukan utara" untuk
-selainnya.
+    // Soal 2 
+    let data = [1, 2, 3, 4];
+    println!("{}", data[3]);
 
---- Soal 8 [EASY][T1][Option + if let] ---
-Buat variabel `nilai: Option<i32>` berisi `Some(85)`. Gunakan `if let Some(x)`
-untuk mencetak "Lulus" jika x >= 75, dan "Tidak lulus" jika sebaliknya. Lalu
-buat variabel kedua berisi `None` dan cetak "Nilai kosong" dengan if let.
+    // Soal 3 
+    let array = [5, 10, 15, 20, 25, 30];
+    println!("jumlah elemen pertamanya adalah: {}", array[0..3].len());
+    println!("jumlah elemen terakhir adalah: {}", array[3..6].len());
 
---- Soal 9 [EASY][T2][Option] ---
-Perbaiki error kompilasi berikut:
-    let value: Option<i32> = Some(5);
-    match value {
-        Some(n) => println!("{}", n),
-    }
-Program harus tetap mencetak nilai jika Some dan sesuatu yang wajar jika None.
+    // Soal 4 
+    let mut arr = [10, 20, 30, 40];
+    let slice = &arr[0..2];
+    println!("{:?}", slice);
 
---- Soal 10 [EASY][T1][Vectors] ---
-Buat `Vec<i32>` kosong, lalu: push 10, 20, 30; pop satu elemen dan simpan
-hasilnya; cetak isi vektor, panjangnya, dan elemen yang di-pop. Gunakan
-`if let` untuk menangani hasil pop.
- */
+    arr[0] = 99;
+
+    // Soal 5 
+    let data = Point {
+        x: 6.7,
+        y: 8.7,
+    };
+
+    println!("{}, {}", data.x, data.y);
+    println!("{:?}", data);
+
+    // Soal 6 
+    let b = Buku { 
+        judul: String::from("Rust"),
+        halaman: 300, 
+    };
+
+
+    /*
+    
+    --- Soal 7 [EASY][T1][Enums + if let] ---
+    Definisikan enum `Arah` dengan varian `Utara`, `Selatan`, `Timur`, `Barat`.
+    Buat variabel dengan salah satu varian, lalu gunakan `if let` untuk mencetak
+    "Kamu menuju ke <arah>" hanya jika arahnya `Utara`. Cetak "Bukan utara" untuk
+    selainnya.
+
+    --- Soal 8 [EASY][T1][Option + if let] ---
+    Buat variabel `nilai: Option<i32>` berisi `Some(85)`. Gunakan `if let Some(x)`
+    untuk mencetak "Lulus" jika x >= 75, dan "Tidak lulus" jika sebaliknya. Lalu
+    buat variabel kedua berisi `None` dan cetak "Nilai kosong" dengan if let.
+
+    --- Soal 9 [EASY][T2][Option] ---
+    Perbaiki error kompilasi berikut:
+        let value: Option<i32> = Some(5);
+        match value {
+            Some(n) => println!("{}", n),
+        }
+    Program harus tetap mencetak nilai jika Some dan sesuatu yang wajar jika None.
+
+    --- Soal 10 [EASY][T1][Vectors] ---
+    Buat `Vec<i32>` kosong, lalu: push 10, 20, 30; pop satu elemen dan simpan
+    hasilnya; cetak isi vektor, panjangnya, dan elemen yang di-pop. Gunakan
+    `if let` untuk menangani hasil pop.
+    */
 }
