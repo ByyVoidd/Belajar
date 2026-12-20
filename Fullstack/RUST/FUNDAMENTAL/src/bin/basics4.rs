@@ -20,8 +20,4 @@ fn main() {
 
     let sum = persegi_panjang(4, 5, 8);
     print!("Volume persegi panjang adalah: {}", sum);
-
-    // Scope dalam bahasa RUST.
-    
-
 }

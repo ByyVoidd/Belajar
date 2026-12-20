@@ -9,16 +9,12 @@ fn main() {
     Note: Dividing two whole numbers gives a whole number. The % operator gives what is left over.
     */
 
-    let each_that_stores_coins: u32 = 17 / 5;
-    let left_that_stores_coins: u32 = 17 % 5;
+    let coin = 17;
+    let players = 5;
+    let each = 17 / 5;
+    let left = 17 % 5;
 
-    println!("Each player gets {} coins", each_that_stores_coins);
-    println!("The are {} coins left", left_that_stores_coins);
-
-    if left_that_stores_coins > 0 {
-        println!("There are coins left");
-    } else {
-        println!("There are none left");
-    }
-
+    println!("Each player gets {} coins", each);
+    println!("The are {} coins left", left);
+    println!("Any coins left? {}", left > 0);
 }

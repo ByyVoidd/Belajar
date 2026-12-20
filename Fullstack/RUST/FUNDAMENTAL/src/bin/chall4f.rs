@@ -7,15 +7,16 @@ fn main() {
     Note: In an if expression, the values inside the blocks have no semicolon, but the whole let line ends with one.
     */
     let temperature = 29;
-    let clothes = if temperature > 15 {"T-shirt"} else {"jacket"};
     
     if temperature > 30 {
-        println!("It is Warm!")
+        println!("It is hot.");
     } else if temperature > 15 {
-        println!("It is cold")
+        println!("It is warm.");
     } else {
-        println!("It is freezing")
+        println!("It is cold.");
     }
 
-    println!("{}", clothes)
+     
+    let clothes = if temperature > 15 {"T-shirt"} else {"jacket"};
+    println!("Wear a {}.", clothes);
 }

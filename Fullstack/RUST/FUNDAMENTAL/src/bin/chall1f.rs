@@ -10,10 +10,10 @@ fn main() {
     Tip: Write the type after a colon, like let age: u32 = 25;. A char uses single quotes, text uses double quotes.
     */
 
-    let name: &str = "liam";
+    let name: &str = "Liam";
     let age: u32 = 25;
     let height: f64 = 1.85;
     let grade: char = 'A';
     let is_student: bool = true;
-    println!("name: {}, age: {}, height: {}, grade: {}, student: {}", name, age, height, grade, is_student);
+    println!("Name: {}, Age: {}, Height: {}, Grade: {}, Student: {}", name, age, height, grade, is_student);
 }

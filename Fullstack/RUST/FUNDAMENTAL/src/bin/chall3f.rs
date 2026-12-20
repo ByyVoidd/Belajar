@@ -8,12 +8,15 @@ fn main() {
     Note: && gives true only when both values are true. 
     */
 
-    let is_adult = 18;
+    let age = 20;
     let has_ticket = true;
-    
-    if is_adult >= 18 && has_ticket == true {
-        println!("Wellcome!")
+    let is_adult = age >= 18;
+    let can_enter = is_adult && has_ticket;
+
+    println!("Can enter? {}", can_enter);
+    if can_enter {
+        println!("Welcome!");
     } else {
-        println!("Sorry, no entry.")
+        println!("Sorry, no entry.");
     }
 }

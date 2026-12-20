@@ -8,4 +8,9 @@ fn main() {
         5. Print info
     Note: push_str() adds text (double quotes), and push() adds one character (single quotes).
     */
+    let mut greeting = String::from("Hello");
+    greeting.push_str(", John");
+    greeting.push('!');
+    let info = format!("{} has {} character.", greeting, greeting.len());
+    println!("{}", info);
 }
