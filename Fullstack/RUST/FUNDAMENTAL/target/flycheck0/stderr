@@ -1,2 +1,4 @@
     Checking FUNDAMENTAL v0.1.0 (C:\Users\ADVAN\.vscode\ENGINEERING-LAB\Fullstack\RUST\FUNDAMENTAL)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+error: could not compile `FUNDAMENTAL` (bin "chall10") due to 39 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FUNDAMENTAL` (bin "chall10" test) due to 39 previous errors
