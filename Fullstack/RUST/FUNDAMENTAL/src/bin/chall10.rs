@@ -896,6 +896,7 @@ Buat sebuah tuple bernama `profil` yang berisi nama (String), umur (u8), dan
 status aktif (bool). Cetak ketiga nilai tersebut dengan dua cara: akses per
 indeks (.0, .1, .2) dan destructuring `let (nama, umur, aktif) = ...`.
 
+/*
 --- Soal 2 [EASY][T2][Array] ---
 Kode berikut panic saat dijalankan karena indeks di luar batas array:
     let data = [1, 2, 3, 4];
@@ -952,5 +953,5 @@ Program harus tetap mencetak nilai jika Some dan sesuatu yang wajar jika None.
 Buat `Vec<i32>` kosong, lalu: push 10, 20, 30; pop satu elemen dan simpan
 hasilnya; cetak isi vektor, panjangnya, dan elemen yang di-pop. Gunakan
 `if let` untuk menangani hasil pop.
-
+ */
 }
