@@ -1,3 +1,5 @@
+use crate::Arah::Utara;
+
 /*
 ================================================================================
 LATIHAN STRUKTUR DATA RUST - 100 SOAL
@@ -900,22 +902,33 @@ SELESAI - 100 SOAL. Selamat berlatih!
         judul: String,
         halaman: u32,
     }
-    
+
+    #[derive(Debug)]
+    enum Arah {
+        Utara,
+        Selatan,
+        Timur,
+        Barat,
+    }
+
 fn main() {
     // Soal 1 
-    let profil = ("Amelia", 16, true);
+    let profil = (String::from("Amelia"), 16, true);
     println!("Nama: {}", profil.0);
     println!("Umur: {}", profil.1);
     println!("Status aktif: {}", profil.2);
 
+    let (nama, umur, aktif) = profil;
+    println!("Nama: {}, Umur: {}, Aktif: {}", nama, umur, aktif);
+
     // Soal 2 
     let data = [1, 2, 3, 4];
-    println!("{}", data[3]);
+    println!("{}", data[data.len() -1]);
 
     // Soal 3 
     let array = [5, 10, 15, 20, 25, 30];
-    println!("jumlah elemen pertamanya adalah: {}", array[0..3].len());
-    println!("jumlah elemen terakhir adalah: {}", array[3..6].len());
+    println!("jumlah elemen pertamanya adalah: {}", array[..3].len());
+    println!("jumlah elemen terakhir adalah: {}", array[3..].len());
 
     // Soal 4 
     let mut arr = [10, 20, 30, 40];
@@ -939,31 +952,60 @@ fn main() {
         halaman: 300, 
     };
 
+    println!("{:?}", b);
 
-    /*
-    
-    --- Soal 7 [EASY][T1][Enums + if let] ---
-    Definisikan enum `Arah` dengan varian `Utara`, `Selatan`, `Timur`, `Barat`.
-    Buat variabel dengan salah satu varian, lalu gunakan `if let` untuk mencetak
-    "Kamu menuju ke <arah>" hanya jika arahnya `Utara`. Cetak "Bukan utara" untuk
-    selainnya.
+    // Soal 7
+    let arahku = Arah::Utara;
 
-    --- Soal 8 [EASY][T1][Option + if let] ---
-    Buat variabel `nilai: Option<i32>` berisi `Some(85)`. Gunakan `if let Some(x)`
-    untuk mencetak "Lulus" jika x >= 75, dan "Tidak lulus" jika sebaliknya. Lalu
-    buat variabel kedua berisi `None` dan cetak "Nilai kosong" dengan if let.
+    if let Arah @ Arah::Utara = arahku {
+        println!("Kamu menuju ke arah utara");
+    } else {
+        println!("Bukan Utara");
+    }
 
-    --- Soal 9 [EASY][T2][Option] ---
-    Perbaiki error kompilasi berikut:
-        let value: Option<i32> = Some(5);
-        match value {
-            Some(n) => println!("{}", n),
+    // Soal 8 
+    let nilai: Option<i32> = Some(85);
+
+    if let Some(x) = nilai{
+        if x >= 75 {
+             println!("Lulus");
+        } else {
+        println!("Tidak lulus");
         }
-    Program harus tetap mencetak nilai jika Some dan sesuatu yang wajar jika None.
+    } else {
+        println!("Nilai kosong");
+    }
 
-    --- Soal 10 [EASY][T1][Vectors] ---
-    Buat `Vec<i32>` kosong, lalu: push 10, 20, 30; pop satu elemen dan simpan
-    hasilnya; cetak isi vektor, panjangnya, dan elemen yang di-pop. Gunakan
-    `if let` untuk menangani hasil pop.
-    */
+    let my_var: Option<i32> = None;
+    
+    if let Some(x) = my_var {
+        println!("{}", x);
+    } else {
+        println!("Nilai kosong");
+    }
+
+    // Soal 9 
+    let value: Option<i32> = Some(5);
+    match value {
+        Some(n) => println!("{}", n),
+        None => println!("Nothing at this position"),
+    }
+
+    // Soal 10 
+    let mut my_Var: Vec<i32> = Vec::new();
+    
+    my_Var.push(10);
+    my_Var.push(20);
+    my_Var.push(30);
+
+    let ambil_elemen = my_Var.pop();
+
+    if let Some(nilai) = ambil_elemen {
+        println!("Elemen being popped: {}", nilai);
+    } else {
+        println!("No elemen was being popped.");
+    }
+
+    println!("Isi vektor: {:?}", my_Var);
+    println!("Panjang vektor: {}", my_Var.len());
 }
