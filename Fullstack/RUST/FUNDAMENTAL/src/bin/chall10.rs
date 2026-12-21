@@ -912,6 +912,8 @@ SELESAI - 100 SOAL. Selamat berlatih!
     }
 
 fn main() {
+    use std::collections::HashMap;
+
     // Soal 1 
     let profil = (String::from("Amelia"), 16, true);
     println!("Nama: {}", profil.0);
@@ -1008,4 +1010,70 @@ fn main() {
 
     println!("Isi vektor: {:?}", my_Var);
     println!("Panjang vektor: {}", my_Var.len());
+
+    // Soal 11 
+    Buat HashMap `stok` bertipe `HashMap<String, u32>` berisi "apel" -> 10 dan
+    "jeruk" -> 5. Cetak jumlah stok "apel" menggunakan `if let Some`. Cetak juga
+    stok "mangga" dan tampilkan "tidak ada" jika key tidak ditemukan.
+
+    /*
+    --- Soal 12 [EASY][T2][HashMap] ---
+Perbaiki error kompilasi kode berikut:
+    fn main() {
+        let mut skor = HashMap::new();
+        skor.insert(String::from("Ani"), 90);
+        println!("{}", skor["Ani"]);
+    }
+
+--- Soal 13 [EASY][T1][Array] ---
+Buat array `[2, 4, 6, 8, 10]`. Iterasi dengan `for` untuk mencetak setiap
+elemen beserta indeksnya (tanpa menggunakan enumerate jika array, atau boleh
+pakai .iter().enumerate() pada array). Cetak juga total jumlahnya.
+
+--- Soal 14 [EASY][T2][Array] ---
+Kode ini memiliki kesalahan. Perbaiki:
+    let arr = [1, 2, 3];
+    let n = arr.len;
+    println!("{}", n + 1);
+
+--- Soal 15 [EASY][T1][Tuples] ---
+Diberikan `let a = 10; let b = 20;`. Tukar nilai keduanya HANYA dengan teknik
+tuple (tanpa variabel temporary ketiga), lalu cetak hasilnya.
+
+--- Soal 16 [EASY][T2][Method] ---
+Perbaiki error kompilasi pada struct dan method berikut:
+    struct Counter { count: i32 }
+    impl Counter {
+        fn tambah(&self) {
+            self.count += 1;
+        }
+    }
+    fn main() {
+        let mut c = Counter { count: 0 };
+        c.tambah();
+        println!("{}", c.count);
+    }
+
+--- Soal 17 [EASY][T1][Structs + Method] ---
+Buat struct `Persegi` dengan field `sisi: u32`. Implementasikan method
+`luas(&self) -> u32` dan `keliling(&self) -> u32`. Buat satu instance dan
+cetak hasil kedua method tersebut.
+
+--- Soal 18 [EASY][T1][Option + if let] ---
+Buat fungsi `bagi(a: i32, b: i32) -> Option<i32>` yang mengembalikan `None`
+jika b == 0, dan `Some(a / b)` jika b != 0. Panggil dengan (10, 2) dan (10, 0),
+lalu tampilkan hasilnya menggunakan `if let Some`.
+
+--- Soal 19 [EASY][T2][if let] ---
+Perbaiki error kompilasi berikut:
+    let value = 42;
+    if let Some(x) = value {
+        println!("{}", x);
+    }
+
+--- Soal 20 [EASY][T1][Vectors + Tuples] ---
+Buat `Vec<(String, i32)>` berisi tiga pasang (nama, umur). Iterasi dengan
+`for` dan cetak setiap nama beserta umurnya. Hitung juga rata-rata umur
+(cast ke f64 jika perlu).
+    */
 }
