@@ -1,4 +1,4 @@
     Checking FUNDAMENTAL v0.1.0 (C:\Users\ADVAN\.vscode\ENGINEERING-LAB\Fullstack\RUST\FUNDAMENTAL)
-error: could not compile `FUNDAMENTAL` (bin "chall10" test) due to 7 previous errors; 2 warnings emitted
+error: could not compile `FUNDAMENTAL` (bin "chall10") due to 5 previous errors; 1 warning emitted
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `FUNDAMENTAL` (bin "chall10") due to 7 previous errors; 2 warnings emitted
+error: could not compile `FUNDAMENTAL` (bin "chall10" test) due to 5 previous errors; 1 warning emitted

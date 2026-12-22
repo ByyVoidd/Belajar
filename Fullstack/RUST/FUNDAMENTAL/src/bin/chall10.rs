@@ -891,6 +891,7 @@ Buat program perpustakaan sederhana dengan ketentuan:
 SELESAI - 100 SOAL. Selamat berlatih!
 ================================================================================
 */
+   
     #[derive(Debug)]
     struct Point {
         x: f64,
@@ -912,7 +913,7 @@ SELESAI - 100 SOAL. Selamat berlatih!
     }
 
 fn main() {
-    use std::collections::HashMap;
+      use std::collections::HashMap;
 
     // Soal 1 
     let profil = (String::from("Amelia"), 16, true);
@@ -1011,24 +1012,32 @@ fn main() {
     println!("Isi vektor: {:?}", my_Var);
     println!("Panjang vektor: {}", my_Var.len());
 
-    // Soal 11 
-    Buat HashMap `stok` bertipe `HashMap<String, u32>` berisi "apel" -> 10 dan
-    "jeruk" -> 5. Cetak jumlah stok "apel" menggunakan `if let Some`. Cetak juga
-    stok "mangga" dan tampilkan "tidak ada" jika key tidak ditemukan.
+    // Soal 11
+    let mut stok: HashMap<String, u32> = HashMap::new();
+    stok.insert("jeruk".to_string(), 10);
+    stok.insert("mangga".to_string(), 5);
 
-    /*
-    --- Soal 12 [EASY][T2][HashMap] ---
-Perbaiki error kompilasi kode berikut:
-    fn main() {
-        let mut skor = HashMap::new();
-        skor.insert(String::from("Ani"), 90);
-        println!("{}", skor["Ani"]);
+    if let Some(jumlah) = stok.get("jeruk") {
+        println!("Jumlah stok apel adalah {}", jumlah);
+    }
+    
+    if let Some(jumlah_m) = stok.get("mangga")  {
+        println!("Jumlah stok mangga adalah {}", jumlah_m);
+    } else {
+        println!("tidak ada");
     }
 
---- Soal 13 [EASY][T1][Array] ---
-Buat array `[2, 4, 6, 8, 10]`. Iterasi dengan `for` untuk mencetak setiap
-elemen beserta indeksnya (tanpa menggunakan enumerate jika array, atau boleh
-pakai .iter().enumerate() pada array). Cetak juga total jumlahnya.
+    // Soal 12 
+    let mut skor = HashMap::new();
+    skor.insert(("Ani").to_string(), 90);
+    println!("{}", skor["Ani"]);
+
+    // Soal 13
+    Buat array `[2, 4, 6, 8, 10]`. Iterasi dengan `for` untuk mencetak setiap
+    elemen beserta indeksnya (tanpa menggunakan enumerate jika array, atau boleh
+    pakai .iter().enumerate() pada array). Cetak juga total jumlahnya.
+    
+    /*
 
 --- Soal 14 [EASY][T2][Array] ---
 Kode ini memiliki kesalahan. Perbaiki:
