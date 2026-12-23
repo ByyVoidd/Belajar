@@ -1033,22 +1033,24 @@ fn main() {
     println!("{}", skor["Ani"]);
 
     // Soal 13
-    Buat array `[2, 4, 6, 8, 10]`. Iterasi dengan `for` untuk mencetak setiap
-    elemen beserta indeksnya (tanpa menggunakan enumerate jika array, atau boleh
-    pakai .iter().enumerate() pada array). Cetak juga total jumlahnya.
-    
-    /*
+    let mut arrayy = [2, 4, 6, 8, 10];
+    for arrays in arrayy {
+        println!("elemen {} berada dalam indeks {}", arrays, array.len());
+    }
 
---- Soal 14 [EASY][T2][Array] ---
-Kode ini memiliki kesalahan. Perbaiki:
+    // Soal 14 
     let arr = [1, 2, 3];
-    let n = arr.len;
+    let n = arr.len();
     println!("{}", n + 1);
 
---- Soal 15 [EASY][T1][Tuples] ---
-Diberikan `let a = 10; let b = 20;`. Tukar nilai keduanya HANYA dengan teknik
-tuple (tanpa variabel temporary ketiga), lalu cetak hasilnya.
+    // Soal 15 
+    let a = 10;
+    let b = 20;
 
+    let (b, a) = a, b;
+    println!(c)
+
+    /*
 --- Soal 16 [EASY][T2][Method] ---
 Perbaiki error kompilasi pada struct dan method berikut:
     struct Counter { count: i32 }
