@@ -25,3 +25,23 @@ add3Points()
 remove1Points()
 
 console.log(myPoints)
+
+// if else nightclub
+let age = 16
+
+if (age >= 21) {
+    console.log("Welcome to the nightclub!")
+} else {
+    console.log("You are not allowed to enter the club!")
+}
+
+// if else king
+let anu = 100
+
+if (anu < 100) {
+    console.log("Not eligible")
+} else if ( anu == 100) {
+    console.log("Here is yout birthday card from the King!")
+} else {
+    console.log("Not eligible, you already gotten one!")
+}
