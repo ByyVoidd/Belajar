@@ -34,5 +34,31 @@
     }
 
 // Memperbaiki array.
+    let negoroGedeTok = ["Tuvalu", "India", "USA", "Indonesia", "Monaco"]
+    negoroGedeTok.pop()
+    negoroGedeTok.push("China")
+    negoroGedeTok.shift()
+    negoroGedeTok.unshift("Pakistan")
+    console.log(negoroGedeTok)
 
+// Logika Operator
+    let tanggal = 13
+    let dinoku = "Minggu"
+
+    if (tanggal === 13 && dinoku === "Jum'at") {
+        console.log("Ojok ocol timbang digowo")
+    } else {
+        console.log("Ocol o wes karepmu bah")
+    }
+
+// Function random items dari array
+    let tangan = ["gunting", "batu", "kertas"] // isi 3 variabel
+
+    function NgacakTangan() {
+        let tanganRandom = Math.floor(Math.random() * 3) // Pembulatan dan pengacakan variabel tangan
+        return tangan[tanganRandom] // outputnya
+    }
   
+    console.log(NgacakTangan(tangan))
+
+    
