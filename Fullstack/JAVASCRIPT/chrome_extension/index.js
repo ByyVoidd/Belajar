@@ -1,6 +1,13 @@
-InputBtn = document.getElementById("input-btn")
+let myleads = []
+const inputel = document.getElementById("input-el")
+
+const InputBtn = document.getElementById("input-btn")
 InputBtn.addEventListener("clicked!", function() {
-    console.log("Button clicked from addEvenListener!")
+    inputel.push("myleads")
+    
+    
+    myleads.push("www.awesomelead.com")
+    console.log(myleads)
 })
 
-function 
+
