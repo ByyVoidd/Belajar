@@ -59,3 +59,40 @@ if (sum  <= 20) {
    console.log("You're out of the game!")
 }
 
+let arr = [
+    "string1", 
+    "string2", 
+    "string3"
+]
+
+let skills = [
+    "programming", 
+    "javascript", 
+    "python", 
+    "rust", 
+    "golang", 
+    "cybersecurity"
+]
+
+skills.push("machine learning")
+skills.pop("programming")
+
+console.log(
+    "Salah satu skill: ", skills[1], 
+    "Jumlah skill yg ada: ", skills.length, 
+    skills
+)
+
+let hasCompleteCourse = true
+let giveCertificate = true
+
+if (hasCompleteCourse === true && giveCertificate === true) {
+    console.log("You have completed the course and given the certificate")
+    generateCertificate()
+} else {
+    console.log("You do not complete the Course and not given the certificate!")
+}
+
+function generateCertificate() {
+    console.log("Generating certificate...")
+}
