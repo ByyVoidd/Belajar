@@ -30,7 +30,7 @@
 ### [git push -o nama_branch] mengunggah commit ke dalam branch tujuan yang sudah kamu simpan secara lokal ke GitHub sehingga orang lain bisa melihatnya.
 ### [git add] memasukkan barang yang dipilih ke dalam kardus untuk dimasukkan ke dalam repositori github (staging area).
 ### [git commit -m "terserah"] menutup kardus lalu menempelkan label keterangan di atasnya sebelum dipush ke dalam repositori github.
-### []
+### [pull down remote changes] mengambil dan mengunduh pembaruan terbaru dari repository di GitHub (remote) ke komputer(local), agar file di komputer sama dengan versi terbaru di GitHub.
 ### []
 ### []
 ### []
