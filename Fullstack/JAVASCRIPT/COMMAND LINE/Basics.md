@@ -18,3 +18,19 @@
 ### [cat isi.txt > isi_copy.txt] untuk memindah isi dari sebuah file satu ke file copy.
 
 ## Basics Git & Github
+### [Issue on github] fitur untuk mencatat, melacak, dan mendiskusikan berbagai hal yang berkaitan dengan sebuah repository (proyek).
+### [Branch] jalur atau salinan kerja terpisah dari sebuah repository agar kamu bisa mengubah kode, mencoba fitur baru, atau memperbaiki bug tanpa langsung mengganggu kode utama.
+### [git switch -c terserah] membuat sekaligus pindah ke branch baru.
+### [git branch] melihat daftar branch yang ada.
+### [git switch main] kembali ke branch main.
+### [pull request] permintaan untuk meninjau dan menggabungkan (merge) perubahan kode dari satu branch ke branch lain—biasanya dari branch fitur ke branch utama (main).
+### [Merge conflict] menggabungkan dua branch dengan confict changes(konflik kode).
+### [git pull] mengunduh perubahan terbaru dari GitHub lalu langsung menggabungkannya ke branch yang sedang aktif di komputer.
+### [git push] mengunggah commit yang sudah kamu simpan secara lokal ke GitHub sehingga orang lain bisa melihatnya.
+### [git push -o nama_branch] mengunggah commit ke dalam branch tujuan yang sudah kamu simpan secara lokal ke GitHub sehingga orang lain bisa melihatnya.
+### [git add] memasukkan barang yang dipilih ke dalam kardus untuk dimasukkan ke dalam repositori github (staging area).
+### [git commit -m "terserah"] menutup kardus lalu menempelkan label keterangan di atasnya sebelum dipush ke dalam repositori github.
+### []
+### []
+### []
+### []
