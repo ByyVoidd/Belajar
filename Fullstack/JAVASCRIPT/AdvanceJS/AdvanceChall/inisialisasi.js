@@ -1,8 +1,8 @@
-export  function getStockData() {
+export  function ambilSahamDAta() {
             return { 
                 nama: "QtechAI",
-                symbol: "QTA",
-                price: (Math.random()*3).toFixed(2),
-                time: new Date().toDateString()
+                simbol: "QTA",
+                harga: (Math.random()*3).toFixed(2),
+                waktu: new Date().toDateString()
             }
         }
