@@ -1,12 +1,12 @@
-## REACT
+## REACT 19
 
 ### Penjelasan
-React adalah library JavaScript yang digunakan untuk membangun antarmuka pengguna (UI) berbasis komponen (*component-based*). Dengan React, tampilan aplikasi dibagi menjadi bagian-bagian kecil yang dapat digunakan kembali (*reusable*) dan memiliki *state* masing-masing, sehingga pembaruan tampilan menjadi cepat dan terstruktur.
+React 19 adalah versi terbaru dari library JavaScript untuk membangun antarmuka pengguna (UI) berbasis komponen (*component-based*). Di React 19, pengelolaan *state* asinkron, form, dan pembaruan UI menjadi lebih efisien berkat fitur seperti *Actions* (`useActionState`), *optimistic updates* (`useOptimistic`), serta peningkatan performa rendering dan dukungan *ref* sebagai prop langsung tanpa `forwardRef`.
 
 ### Instalasi
-Di proyek Laravel dengan Vite, React dan plugin Vite-nya diinstal menggunakan `npm`:
+Di proyek Laravel 13 dengan Vite, React 19 dan plugin Vite-nya diinstal menggunakan `npm`:
 ```bash
-npm install react react-dom
+npm install react@^19 react-dom@^19
 npm install -D @vitejs/plugin-react
 ```
 Lalu aktifkan plugin React di `vite.config.js`:
@@ -39,12 +39,20 @@ export default defineConfig({
 Inertia.js adalah *adapter* yang menghubungkan backend (seperti Laravel) dengan frontend (seperti React) tanpa perlu membuat API REST/GraphQL secara terpisah. Inertia memungkinkan kita membangun *Single Page Application* (SPA) modern sambil tetap menggunakan *routing*, *controller*, dan *middleware* bawaan Laravel.
 
 ### Instalasi
-1. **Sisi Server (Laravel)**:
+1. **Sisi Server (Laravel 13)**:
 ```bash
 composer require inertiajs/inertia-laravel
 php artisan inertia:middleware
 ```
-Daftarkan `HandleInertiaRequests` di `bootstrap/app.php` (Laravel 11+) atau `app/Http/Kernel.php`, lalu buat root template `resources/views/app.blade.php`.
+Daftarkan `HandleInertiaRequests` di `bootstrap/app.php` pada bagian `withMiddleware`:
+```php
+->withMiddleware(function (Middleware $middleware) {
+    $middleware->web(append: [
+        \App\Http\Middleware\HandleInertiaRequests::class,
+    ]);
+})
+```
+Lalu buat root template `resources/views/app.blade.php` dengan directive `@viteReactRefresh`, `@vite(['resources/css/app.css', 'resources/js/app.jsx'])`, dan `@inertiaHead` / `@inertia`.
 
 2. **Sisi Client (React)**:
 ```bash
