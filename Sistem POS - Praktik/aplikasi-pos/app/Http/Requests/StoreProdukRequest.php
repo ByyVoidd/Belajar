@@ -23,7 +23,12 @@ class StoreProdukRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "nama" => ["required","string","max:255"],
+            "deskripsi" => ["required","string","nullable"],
+            "harga" => ["required","numeric","min:0.01"],
+            "stok" => ["required","integer",",min:0"],
+            "gambar" => ["max:2048","image","nullable"],
+            "masih_ada"=> ["boolean"],
         ];
     }
 }

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProdukRequest;
 use App\Models\kategori;
 use App\Models\produk;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -34,9 +36,17 @@ class produkController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreProdukRequest $request) : RedirectResponse
     {
-        
+        $data = $request->validated();
+
+        if($request->hasFile("gambar")){
+            $data["image"] = $request->file("gambar")->store("produk", "public");
+        }
+
+        Produk::create($data);
+
+        return redirect()->route("produk.index");
     }
 
     /**
