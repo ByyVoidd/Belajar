@@ -10,9 +10,9 @@ Folder ini berisi dokumentasi dan catatan pembelajaran untuk proyek **Sistem POS
 
 ---
 
-## Catatan Progres Belajar (Backend CRUD & Database)
+## 1. Bagian Backend (Laravel, Database & CRUD)
 
-Berikut rangkuman hal-hal yang sudah dikerjakan beserta penjelasan singkat logikanya:
+Fokus pada pengelolaan database, validasi, dan logika CRUD di sisi server:
 
 1. **Membuat Struktur Tabel Database (Migrations)**
    - Membuat migration untuk tabel `kategori` dan `produk` di `database/migrations/`.
@@ -25,7 +25,7 @@ Berikut rangkuman hal-hal yang sudah dikerjakan beserta penjelasan singkat logik
    - **Logika**: Validasi dijalankan otomatis **sebelum** masuk ke method Controller. Jika input tidak valid, Laravel langsung mengembalikan pesan error ke frontend tanpa mengeksekusi kode simpan/update.
 4. **Logika CRUD di Controller**
    - **`produkController.php`**:
-     - `index()`: Mengambil data produk beserta relasi kategorinya (`Produk::with('kategori')`) agar tidak terjadi *N+1 query*, lalu mengirimkannya ke halaman Inertia `produk/index`.
+     - `index()`: Mengambil data produk beserta relasi kategorinya (`Produk::with('kategori')`) agar tidak terjadi *N+1 query*, lalu mengirimkannya ke Inertia.
      - `store()`: Mengambil data tervalidasi (`$request->validated()`), menyimpan file gambar ke disk `public` jika ada, lalu menyimpan record baru ke database dan redirect ke `produk.index`.
      - `update()`: Jika ada gambar baru yang diupload, gambar lama dihapus dulu dari `Storage` (`Storage::disk('public')->delete(...)`) agar tidak menumpuk sampah file, lalu data diperbarui.
      - `destroy()`: Menghapus file gambar dari `Storage` (jika ada) sebelum menghapus record produk dari database.
@@ -33,4 +33,17 @@ Berikut rangkuman hal-hal yang sudah dikerjakan beserta penjelasan singkat logik
      - Mengimplementasikan `index()`, `store()`, `update()`, dan `destroy()` dengan pola validasi langsung di controller (`$request->validate(...)`).
 5. **Mendaftarkan Route (`routes/web.php`)**
    - Menggunakan `Route::resource('produk', ...)` dan `Route::resource('kategori', ...)` dengan `->except(['create', 'show', 'edit'])`.
-   - **Logika**: Satu baris `Route::resource` otomatis membuat route `GET` (index), `POST` (store), `PUT/PATCH` (update), dan `DELETE` (destroy). Route `create`, `show`, dan `edit` dikecualikan karena tampilan form ditangani langsung oleh modal/komponen React di halaman `index`.
+   - **Logika**: Satu baris `Route::resource` otomatis membuat route `GET` (index), `POST` (store), `PUT/PATCH` (update), dan `DELETE` (destroy). Route `create`, `show`, dan `edit` dikecualikan karena tampilan form ditangani langsung oleh frontend di halaman `index`.
+
+---
+
+## 2. Bagian Frontend (Inertia.js, React & TypeScript)
+
+Fokus pada tampilan antarmuka, tipe data, dan komunikasi dengan backend tanpa membuat REST API terpisah:
+
+1. **Mendefinisikan Tipe Data (`resources/js/types/index.ts`)**
+   - Membuat *interface* TypeScript (seperti tipe untuk `Produk` dan `Kategori`).
+   - **Logika**: Memastikan struktur data yang diterima dari backend Laravel sesuai dengan yang dipakai di komponen React, sehingga kesalahan penulisan nama properti bisa langsung terdeteksi oleh TypeScript sebelum dijalankan.
+2. **Halaman Produk (`resources/js/pages/produk/index.tsx`)**
+   - Menerima *props* (`produk` dan `kategori`) yang dikirim langsung oleh `produkController::index()` melalui `Inertia::render('produk/index', ...)`.
+   - **Logika**: Inertia.js bertindak sebagai jembatan antara Laravel dan React—saat user menambah, mengubah, atau menghapus data dari halaman ini, request dikirim ke route Laravel (`produk.store`, `produk.update`, `produk.destroy`) dan halaman otomatis diperbarui tanpa *full page reload*.
