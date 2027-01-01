@@ -27,7 +27,7 @@ class StoreProdukRequest extends FormRequest
             "deskripsi" => ["required","string","nullable"],
             "harga" => ["required","numeric","min:0.01"],
             "stok" => ["required","integer",",min:0"],
-            "gambar" => ["max:2048","image","nullable"],
+            "gambar" => ["max:2048","gambar","nullable"],
             "masih_ada"=> ["boolean"],
         ];
     }

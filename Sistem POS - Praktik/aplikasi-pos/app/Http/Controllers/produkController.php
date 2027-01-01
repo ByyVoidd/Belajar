@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProdukRequest;
+use App\Http\Requests\UpdateProdukRequest;
 use App\Models\kategori;
 use App\Models\produk;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use Illuminate\Http\Request; 
+use Illuminate\Support\Facades\Storage;   
 use Inertia\Inertia;
 
 class produkController extends Controller
@@ -14,7 +16,7 @@ class produkController extends Controller
     
     public function index()
     {
-        $produk = Produk::with("kategori")
+        $produk = produk::with("kategori")
                 ->latest()
                 ->get();
         $kategori = kategori::orderBy("nama")->get();
@@ -41,10 +43,10 @@ class produkController extends Controller
         $data = $request->validated();
 
         if($request->hasFile("gambar")){
-            $data["image"] = $request->file("gambar")->store("produk", "public");
+            $data["gambar"] = $request->file("gambar")->store("produk", "public");
         }
 
-        Produk::create($data);
+        produk::create($data);
 
         return redirect()->route("produk.index");
     }
@@ -68,11 +70,21 @@ class produkController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, produk $produk)
+    public function update(UpdateProdukRequest $request, produk $produk) : RedirectResponse
     {
-        //
-    }
+        $data = $request->validated();
 
+        if ($request->hasFile("gambar")){
+            if ($produk->image){
+                Storage::disk("public")->delete($produk->image);
+            }
+            $data["image"] = $request->file("gambar")->store("produk","public");
+        }
+        
+        $produk->update($data);
+
+        return redirect()->route("produk.index");
+    }
     /**
      * Remove the specified resource from storage.
      */
