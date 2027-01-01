@@ -35,9 +35,7 @@ class produkController extends Controller
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+
     public function store(StoreProdukRequest $request) : RedirectResponse
     {
         $data = $request->validated();
@@ -85,11 +83,15 @@ class produkController extends Controller
 
         return redirect()->route("produk.index");
     }
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy(produk $produk)
     {
-        //
+        if ($produk->image){
+            Storage::disk("public")->delete($produk->image);
+        }
+
+        $produk->delete();
+
+        return redirect()->route("produk.index");
     }
 }
